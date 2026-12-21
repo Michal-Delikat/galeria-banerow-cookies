@@ -115,6 +115,38 @@
       text-transform: uppercase;
     }
 
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+      padding: 0 var(--gutter) 80px;
+    }
+
+    .gallery-item {
+      margin: 0;
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .gallery-title {
+      margin: 0 0 12px;
+      font-weight: 700;
+      font-size: 32px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    @media (max-width: 1024px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 900px) {
       .hero h1 {
         font-size: 56px;
@@ -137,6 +169,12 @@
       .hero h1 {
         font-size: 40px;
       }
+
+      .gallery {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-bottom: 48px;
+      }
     }
   </style>
 </head>
@@ -157,6 +195,19 @@
   <main>
     <section class="hero">
       <h1>Galeria banerów cookies</h1>
+    </section>
+
+    <section class="gallery" id="galeria">
+      <figure class="gallery-item">
+        <figcaption class="gallery-title">suede.pl</figcaption>
+        <img
+          src="assets/suede-cookies-banner.png"
+          alt="Mobilny baner cookies ze strony suede.pl"
+          width="1122"
+          height="1035"
+          loading="lazy"
+        >
+      </figure>
     </section>
   </main>
 </body>
