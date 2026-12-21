@@ -96,6 +96,10 @@ body {
 }
 
 .hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
   padding: 80px var(--gutter);
 }
 
@@ -106,6 +110,15 @@ body {
   line-height: 0.95;
   letter-spacing: -0.05em;
   text-transform: uppercase;
+}
+
+.hero-text {
+  max-width: 720px;
+  margin: 0;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
 }
 
 .gallery {
@@ -146,6 +159,15 @@ body {
 }
 
 @media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-text {
+    margin-top: 8px;
+  }
+
   .hero h1 {
     font-size: 56px;
   }
@@ -166,6 +188,11 @@ body {
 
   .hero h1 {
     font-size: 40px;
+  }
+
+  .hero-text {
+    margin-top: 8px;
+    font-size: 17px;
   }
 
   .gallery {
