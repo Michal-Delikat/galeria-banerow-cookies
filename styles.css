@@ -129,14 +129,15 @@ main {
 }
 
 .gallery {
-  column-count: 3;
-  column-gap: 24px;
+  position: relative;
+  --cols: 3;
+  --gap: 40px;
+  --gap-y: 72px;
   padding: 0 var(--gutter) 80px;
 }
 
 .gallery-item {
-  margin: 0 0 24px;
-  break-inside: avoid;
+  margin: 0;
 }
 
 .gallery-item img {
@@ -151,16 +152,18 @@ main {
 
 .gallery-title {
   margin: 0 0 12px;
-  text-align: center;
-  font-weight: 700;
-  font-size: var(--font-size-xl);
+  padding-left: 8px;
+  text-align: left;
+  font-weight: 400;
+  font-size: 16px;
   line-height: 1.05;
   letter-spacing: -0.02em;
+  color: var(--color-text-muted);
 }
 
 @media (max-width: 1024px) {
   .gallery {
-    column-count: 2;
+    --cols: 2;
   }
 }
 
@@ -202,12 +205,14 @@ main {
   }
 
   .gallery {
-    column-count: 1;
+    --cols: 1;
+    --gap: 32px;
+    --gap-y: 96px;
     padding-bottom: 48px;
   }
 
   .gallery-item {
-    margin-bottom: 32px;
+    margin-bottom: 96px;
   }
 }
 

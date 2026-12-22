@@ -44,12 +44,25 @@
       </figure>
 
       <figure class="gallery-item">
-        <figcaption class="gallery-title">gov.uk</figcaption>
+        <figcaption class="gallery-title">ikea.com/pl/pl</figcaption>
         <img
-          src="assets/gov-uk-cookies-banner.png"
-          alt="Mobilny baner cookies ze strony gov.uk"
+          src="assets/ikea-cookies-banner.png"
+          class="banner-flat"
+          alt="Mobilny baner cookies ze strony ikea.com/pl/pl"
           width="1170"
-          height="1386"
+          height="1656"
+          loading="lazy"
+        >
+      </figure>
+
+      <figure class="gallery-item">
+        <figcaption class="gallery-title">stories.com/pl-pl</figcaption>
+        <img
+          src="assets/stories-cookies-banner.png"
+          class="banner-flat"
+          alt="Mobilny baner cookies ze strony stories.com/pl-pl"
+          width="1170"
+          height="1167"
           loading="lazy"
         >
       </figure>
@@ -67,6 +80,17 @@
       </figure>
 
       <figure class="gallery-item">
+        <figcaption class="gallery-title">gov.uk</figcaption>
+        <img
+          src="assets/gov-uk-cookies-banner.png"
+          alt="Mobilny baner cookies ze strony gov.uk"
+          width="1170"
+          height="1386"
+          loading="lazy"
+        >
+      </figure>
+
+      <figure class="gallery-item">
         <figcaption class="gallery-title">edpb.europa.eu</figcaption>
         <img
           src="assets/edpb-cookies-banner.png"
@@ -74,18 +98,6 @@
           alt="Mobilny baner cookies ze strony edpb.europa.eu"
           width="1170"
           height="1833"
-          loading="lazy"
-        >
-      </figure>
-
-      <figure class="gallery-item">
-        <figcaption class="gallery-title">ikea.com/pl/pl</figcaption>
-        <img
-          src="assets/ikea-cookies-banner.png"
-          class="banner-flat"
-          alt="Mobilny baner cookies ze strony ikea.com/pl/pl"
-          width="1170"
-          height="1656"
           loading="lazy"
         >
       </figure>
@@ -128,5 +140,62 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var gallery = document.querySelector('.gallery');
+      if (!gallery) return;
+      var items = Array.prototype.slice.call(gallery.querySelectorAll('.gallery-item'));
+      var frame = null;
+
+      function layout() {
+        var cs = getComputedStyle(gallery);
+        var cols = parseInt(cs.getPropertyValue('--cols'), 10) || 3;
+        var gap = parseFloat(cs.getPropertyValue('--gap')) || 24;
+        var gapY = parseFloat(cs.getPropertyValue('--gap-y')) || gap * 3;
+        var padLeft = parseFloat(cs.paddingLeft) || 0;
+        var padRight = parseFloat(cs.paddingRight) || 0;
+
+        if (cols <= 1) {
+          items.forEach(function (item) {
+            item.style.position = '';
+            item.style.left = '';
+            item.style.top = '';
+            item.style.width = '';
+          });
+          gallery.style.height = '';
+          return;
+        }
+
+        var width = gallery.clientWidth - padLeft - padRight;
+        var colWidth = (width - gap * (cols - 1)) / cols;
+        var heights = new Array(cols).fill(0);
+
+        items.forEach(function (item) {
+          item.style.position = 'absolute';
+          item.style.width = colWidth + 'px';
+          var height = item.offsetHeight;
+          var col = 0;
+          for (var i = 1; i < cols; i++) {
+            if (heights[i] < heights[col] - 0.5) col = i;
+          }
+          item.style.left = (padLeft + col * (colWidth + gap)) + 'px';
+          item.style.top = heights[col] + 'px';
+          heights[col] += height + gapY;
+        });
+
+        gallery.style.height = (Math.max.apply(null, heights) - gapY) + 'px';
+      }
+
+      function schedule() {
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(layout);
+      }
+
+      layout();
+      window.addEventListener('load', layout);
+      window.addEventListener('resize', schedule);
+    })();
+  </script>
 </body>
 </html>
