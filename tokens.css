@@ -1,0 +1,9 @@
+:root {
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-md: 20px;
+  --font-size-xl: 32px;
+  --font-size-display: 96px;
+  --font-size-display-tablet: 56px;
+  --font-size-display-mobile: 40px;
+}
