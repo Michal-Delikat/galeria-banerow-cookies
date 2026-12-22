@@ -129,15 +129,14 @@ main {
 }
 
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  align-items: start;
+  column-count: 3;
+  column-gap: 24px;
   padding: 0 var(--gutter) 80px;
 }
 
 .gallery-item {
-  margin: 0;
+  margin: 0 0 24px;
+  break-inside: avoid;
 }
 
 .gallery-item img {
@@ -161,7 +160,7 @@ main {
 
 @media (max-width: 1024px) {
   .gallery {
-    grid-template-columns: repeat(2, 1fr);
+    column-count: 2;
   }
 }
 
@@ -203,9 +202,12 @@ main {
   }
 
   .gallery {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    column-count: 1;
     padding-bottom: 48px;
+  }
+
+  .gallery-item {
+    margin-bottom: 32px;
   }
 }
 
