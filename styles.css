@@ -133,7 +133,7 @@ main {
   --cols: 3;
   --gap: 40px;
   --gap-y: 72px;
-  padding: 0 var(--gutter) 80px;
+  padding: 0 var(--gutter) 120px;
 }
 
 .gallery-item {
@@ -208,7 +208,7 @@ main {
     --cols: 1;
     --gap: 32px;
     --gap-y: 96px;
-    padding-bottom: 48px;
+    padding-bottom: 96px;
   }
 
   .gallery-item {

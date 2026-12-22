@@ -113,6 +113,18 @@
           loading="lazy"
         >
       </figure>
+
+      <figure class="gallery-item">
+        <figcaption class="gallery-title">mullvad.careers</figcaption>
+        <img
+          src="assets/mullvad-cookies-banner.png"
+          class="banner-flat"
+          alt="Mobilny baner cookies ze strony mullvad.careers"
+          width="1074"
+          height="1875"
+          loading="lazy"
+        >
+      </figure>
     </section>
   </main>
 
@@ -155,6 +167,8 @@
         var gapY = parseFloat(cs.getPropertyValue('--gap-y')) || gap * 3;
         var padLeft = parseFloat(cs.paddingLeft) || 0;
         var padRight = parseFloat(cs.paddingRight) || 0;
+        var padTop = parseFloat(cs.paddingTop) || 0;
+        var padBottom = parseFloat(cs.paddingBottom) || 0;
 
         if (cols <= 1) {
           items.forEach(function (item) {
@@ -184,7 +198,7 @@
           heights[col] += height + gapY;
         });
 
-        gallery.style.height = (Math.max.apply(null, heights) - gapY) + 'px';
+        gallery.style.height = (Math.max.apply(null, heights) - gapY + padTop + padBottom) + 'px';
       }
 
       function schedule() {
