@@ -9,8 +9,8 @@ class SiteHeader extends HTMLElement {
           <span>cookies</span>
         </a>
         <nav class="nav">
-          <a href="index.html#galeria">Galeria</a>
-          <a href="misja.html">Misja</a>
+          <a href="/index.html#galeria">Galeria</a>
+          <a href="/misja.html">Misja</a>
         </nav>
         <button class="nav-toggle" type="button">Menu</button>
       </header>
