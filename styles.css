@@ -29,6 +29,11 @@
   box-sizing: border-box;
 }
 
+site-header,
+site-footer {
+  display: block;
+}
+
 body {
   display: flex;
   flex-direction: column;
@@ -46,7 +51,7 @@ main {
 
 .site-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--gutter);
   padding: 20px var(--gutter);
@@ -75,7 +80,7 @@ main {
 
 .nav a {
   font-weight: 400;
-  font-size: var(--font-size-sm);
+  font-size: 16px;
   line-height: 1.05;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -90,7 +95,7 @@ main {
 .nav-toggle {
   display: none;
   font-weight: 400;
-  font-size: var(--font-size-sm);
+  font-size: 16px;
   line-height: 1.05;
   letter-spacing: -0.01em;
   text-transform: uppercase;
@@ -120,12 +125,60 @@ main {
 }
 
 .hero-text {
-  max-width: 720px;
+  max-width: 65ch;
   margin: 0;
   font-weight: 400;
   font-size: var(--font-size-md);
   line-height: 1.45;
   letter-spacing: -0.01em;
+}
+
+.hero-text p {
+  margin: 0;
+}
+
+.hero-text p + p {
+  margin-top: 20px;
+}
+
+.hero-text a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hero-text--compact {
+  font-size: var(--font-size-base);
+  max-width: 47.6ch;
+}
+
+.hero-text h2 {
+  margin: 40px 0 12px;
+  font-weight: 700;
+  font-size: var(--font-size-md);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.hero-text h2:first-child {
+  margin-top: 0;
+}
+
+.hero-text ul {
+  margin: 16px 0 0;
+  padding-left: 20px;
+}
+
+.hero-text li {
+  margin: 0;
+}
+
+.hero-text li + li {
+  margin-top: 8px;
+}
+
+.hero-text ul + p {
+  margin-top: 20px;
 }
 
 .gallery {
