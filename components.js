@@ -27,22 +27,24 @@ class SiteFooter extends HTMLElement {
         <div class="footer-grid">
           <div class="footer-col">
             <p class="footer-col-text">
-              Zbieram banery, które szanują odmowę. Znasz taki? Chcesz usunąć swój baner z galerii? Napisz:
+              Zbieram banery, które szanują odmowę, i prezentuję je w celach informacyjnych
+              i edukacyjnych. Znasz taki baner? Napisz na
               <a class="footer-link" href="mailto:kontakt@michaldelikat.com">kontakt@michaldelikat.com</a>.
             </p>
           </div>
           <div class="footer-col">
             <p class="footer-col-text">
-              Banery należą do ich właścicieli i autorów i są prezentowane w celach
-              informacyjnych i edukacyjnych wraz z własną oceną.
+              Prawa do banerów należą do ich właścicieli i autorów. Chcesz usunąć swój baner
+              z galerii? Napisz na
+              <a class="footer-link" href="mailto:kontakt@michaldelikat.com">kontakt@michaldelikat.com</a>.
             </p>
           </div>
           <div class="footer-col">
             <p class="footer-col-text">
-              <a class="footer-link" href="https://michaldelikat.com/polityka-prywatnosci/">Polityka prywatności</a>
+              Treści inne niż banery © 2026 Michał Delikat
             </p>
             <p class="footer-col-text footer-legal">
-              Treści inne niż banery © 2026 Michał Delikat
+              <a class="footer-link" href="https://michaldelikat.com/polityka-prywatnosci/">Polityka prywatności</a>
             </p>
           </div>
         </div>
