@@ -373,9 +373,9 @@ main {
 }
 
 .entry-lead {
-  max-width: 47.6ch;
+  max-width: 436px;
   margin: 0 0 24px;
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-md);
   line-height: 1.5;
   letter-spacing: -0.01em;
 }
@@ -399,6 +399,22 @@ main {
   margin-top: 32px;
 }
 
+.entry-criteria {
+  margin: 32px 0 0;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.entry-criteria + .entry-body {
+  margin-top: 12px;
+}
+
+.entry-criteria + p {
+  margin-top: 12px;
+}
+
 .entry-about {
   margin-top: 32px;
   text-align: left;
@@ -414,7 +430,7 @@ main {
 
 .entry-about p {
   max-width: 46ch;
-  margin: 24px 0 0;
+  margin: 12px 0 0;
   font-size: 16px;
   line-height: 1.45;
   letter-spacing: -0.01em;
