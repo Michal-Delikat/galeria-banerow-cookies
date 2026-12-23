@@ -235,8 +235,16 @@ main {
 }
 
 .gallery-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   color: inherit;
   text-decoration: none;
+}
+
+.gallery-more {
+  white-space: nowrap;
 }
 
 .gallery-link::after {
