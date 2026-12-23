@@ -23,7 +23,7 @@
 
     <section class="gallery" id="galeria">
       <figure class="gallery-item">
-        <figcaption class="gallery-title">suede.pl</figcaption>
+        <figcaption class="gallery-title"><a class="gallery-link" href="/przyklady/suede-pl/">suede.pl <span class="gallery-arrow" aria-hidden="true">→</span></a></figcaption>
         <img
           src="assets/suede-cookies-banner.png"
           alt="Mobilny baner cookies ze strony suede.pl"
@@ -34,7 +34,7 @@
       </figure>
 
       <figure class="gallery-item">
-        <figcaption class="gallery-title">ikea.com/pl/pl</figcaption>
+        <figcaption class="gallery-title"><a class="gallery-link" href="/przyklady/ikea-com-pl-pl/">ikea.com/pl/pl <span class="gallery-arrow" aria-hidden="true">→</span></a></figcaption>
         <img
           src="assets/ikea-cookies-banner.png"
           class="banner-flat"
@@ -46,7 +46,7 @@
       </figure>
 
       <figure class="gallery-item">
-        <figcaption class="gallery-title">stories.com/pl-pl</figcaption>
+        <figcaption class="gallery-title"><a class="gallery-link" href="/przyklady/stories-com-pl-pl/">stories.com/pl-pl <span class="gallery-arrow" aria-hidden="true">→</span></a></figcaption>
         <img
           src="assets/stories-cookies-banner.png"
           class="banner-flat"
@@ -58,7 +58,7 @@
       </figure>
 
       <figure class="gallery-item">
-        <figcaption class="gallery-title">gov.pl</figcaption>
+        <figcaption class="gallery-title"><a class="gallery-link" href="/przyklady/gov-pl/">gov.pl <span class="gallery-arrow" aria-hidden="true">→</span></a></figcaption>
         <img
           src="assets/gov-pl-cookies-banner.png"
           class="banner-flat"
@@ -70,7 +70,7 @@
       </figure>
 
       <figure class="gallery-item">
-        <figcaption class="gallery-title">gov.uk</figcaption>
+        <figcaption class="gallery-title"><a class="gallery-link" href="/przyklady/gov-uk/">gov.uk <span class="gallery-arrow" aria-hidden="true">→</span></a></figcaption>
         <img
           src="assets/gov-uk-cookies-banner.png"
           alt="Mobilny baner cookies ze strony gov.uk"
@@ -81,31 +81,31 @@
       </figure>
 
       <figure class="gallery-item">
-        <figcaption class="gallery-title">edpb.europa.eu</figcaption>
+        <figcaption class="gallery-title"><a class="gallery-link" href="/przyklady/edpb-europa-eu/">edpb.europa.eu <span class="gallery-arrow" aria-hidden="true">→</span></a></figcaption>
         <img
           src="assets/edpb-cookies-banner.png"
           class="banner-flat"
           alt="Mobilny baner cookies ze strony edpb.europa.eu"
           width="1170"
-          height="1833"
+          height="1830"
           loading="lazy"
         >
       </figure>
 
       <figure class="gallery-item">
-        <figcaption class="gallery-title">gov.scot</figcaption>
+        <figcaption class="gallery-title"><a class="gallery-link" href="/przyklady/gov-scot/">gov.scot <span class="gallery-arrow" aria-hidden="true">→</span></a></figcaption>
         <img
           src="assets/gov-scot-cookies-banner.png"
           class="banner-flat"
           alt="Mobilny baner cookies ze strony gov.scot"
           width="1170"
-          height="1275"
+          height="1272"
           loading="lazy"
         >
       </figure>
 
       <figure class="gallery-item">
-        <figcaption class="gallery-title">mullvad.careers</figcaption>
+        <figcaption class="gallery-title"><a class="gallery-link" href="/przyklady/mullvad-careers/">mullvad.careers <span class="gallery-arrow" aria-hidden="true">→</span></a></figcaption>
         <img
           src="assets/mullvad-cookies-banner.png"
           class="banner-flat"
@@ -130,12 +130,15 @@
       function layout() {
         var cs = getComputedStyle(gallery);
         var cols = parseInt(cs.getPropertyValue('--cols'), 10) || 3;
-        var gap = parseFloat(cs.getPropertyValue('--gap')) || 24;
-        var gapY = parseFloat(cs.getPropertyValue('--gap-y')) || gap * 3;
+        var gap = parseFloat(cs.getPropertyValue('--gap')) || 0;
+        var gapY = parseFloat(cs.getPropertyValue('--gap-y'));
+        if (isNaN(gapY)) gapY = gap * 3;
         var padLeft = parseFloat(cs.paddingLeft) || 0;
         var padRight = parseFloat(cs.paddingRight) || 0;
         var padTop = parseFloat(cs.paddingTop) || 0;
         var padBottom = parseFloat(cs.paddingBottom) || 0;
+        var borderTop = parseFloat(cs.borderTopWidth) || 0;
+        var borderBottom = parseFloat(cs.borderBottomWidth) || 0;
 
         if (cols <= 1) {
           items.forEach(function (item) {
@@ -165,7 +168,7 @@
           heights[col] += height + gapY;
         });
 
-        gallery.style.height = (Math.max.apply(null, heights) - gapY + padTop + padBottom) + 'px';
+        gallery.style.height = (Math.max.apply(null, heights) - gapY + padTop + padBottom + borderTop + borderBottom) + 'px';
       }
 
       function schedule() {
