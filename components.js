@@ -8,13 +8,46 @@ class SiteHeader extends HTMLElement {
           <span>Galeria banerów</span>
           <span>cookies</span>
         </a>
-        <nav class="nav">
-          <a href="/index.html#galeria">Galeria</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="nav" id="site-nav">
+          <a href="/index.html">Galeria</a>
           <a href="/misja.html">Misja</a>
         </nav>
-        <button class="nav-toggle" type="button">Menu</button>
       </header>
     `;
+
+    var header = this.querySelector('.site-header');
+    var toggle = this.querySelector('.nav-toggle');
+    var nav = this.querySelector('.nav');
+
+    function updateHeaderHeight() {
+      document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+    }
+
+    updateHeaderHeight();
+    window.addEventListener('resize', updateHeaderHeight);
+    window.addEventListener('load', updateHeaderHeight);
+
+    function setOpen(open) {
+      header.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Zamknij' : 'Menu';
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(!header.classList.contains('nav-open'));
+    });
+
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && header.classList.contains('nav-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
   }
 }
 
