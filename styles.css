@@ -426,6 +426,10 @@ main {
   margin-top: 40px;
 }
 
+.entry-body .entry-media {
+  margin: 24px 0;
+}
+
 .entry-body > .entry-criteria:first-child {
   margin-top: 0;
 }
