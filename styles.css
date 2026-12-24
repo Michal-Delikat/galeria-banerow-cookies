@@ -395,6 +395,10 @@ main {
   border: 1px solid rgba(17, 17, 17, 0.12);
 }
 
+.entry-media--banner img {
+  border: none;
+}
+
 .entry-body {
   margin-top: 32px;
 }
@@ -446,7 +450,7 @@ main {
 
 .entry-about a {
   display: inline-block;
-  margin-top: 24px;
+  margin-top: 12px;
   color: inherit;
   font-weight: 400;
   font-size: 16px;
@@ -454,12 +458,6 @@ main {
   text-underline-offset: 3px;
 }
 
-.entry-about-arrow {
-  display: inline-block;
-  font-size: 0.8em;
-  margin-left: 2px;
-  text-decoration: none;
-}
 
 @media (max-width: 900px) {
   .entry {
