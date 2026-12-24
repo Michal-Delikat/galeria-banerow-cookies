@@ -384,6 +384,10 @@ main {
   margin: 0;
 }
 
+.entry-media--banner {
+  max-width: 436px;
+}
+
 .entry-media img {
   display: block;
   width: 100%;
@@ -391,12 +395,16 @@ main {
   border: 1px solid rgba(17, 17, 17, 0.12);
 }
 
-.entry-media .entry-shot--mobile {
-  display: none;
-}
-
 .entry-body {
   margin-top: 32px;
+}
+
+.entry-body + .entry-media {
+  margin-top: 40px;
+}
+
+.entry-body > .entry-criteria:first-child {
+  margin-top: 0;
 }
 
 .entry-criteria {
@@ -471,14 +479,6 @@ main {
 
   .entry-title {
     font-size: var(--font-size-display-mobile);
-  }
-
-  .entry-media .entry-shot--desktop {
-    display: none;
-  }
-
-  .entry-media .entry-shot--mobile {
-    display: block;
   }
 
   .entry-body {
