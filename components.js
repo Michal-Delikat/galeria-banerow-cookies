@@ -57,29 +57,32 @@ class SiteFooter extends HTMLElement {
     this.dataset.rendered = '';
     this.innerHTML = `
       <footer class="site-footer">
-        <div class="footer-grid">
-          <div class="footer-col">
-            <p class="footer-col-text">
-              Zbieram banery, które szanują odmowę, i prezentuję je w celach informacyjnych
-              i edukacyjnych. Znasz taki baner? Napisz na
-              <a class="footer-link" href="mailto:kontakt@michaldelikat.com">kontakt@michaldelikat.com</a>.
+        <div class="footer-top">
+          <div class="footer-brand">
+            <p class="footer-name"><span>Galeria banerów</span><span>cookies</span></p>
+            <p class="footer-cta">
+              Znasz baner, który szanuje odmowę?
+              Napisz na <a class="footer-link" href="mailto:kontakt@michaldelikat.com">kontakt@michaldelikat.com</a>
             </p>
           </div>
-          <div class="footer-col">
-            <p class="footer-col-text">
-              Prawa do banerów należą do ich właścicieli i autorów. Chcesz usunąć swój baner
-              z galerii? Napisz na
-              <a class="footer-link" href="mailto:kontakt@michaldelikat.com">kontakt@michaldelikat.com</a>.
-            </p>
-          </div>
-          <div class="footer-col">
-            <p class="footer-col-text">
-              Treści inne niż banery © 2026 Michał Delikat
-            </p>
-            <p class="footer-col-text footer-legal">
-              <a class="footer-link" href="https://michaldelikat.com/polityka-prywatnosci/">Polityka prywatności</a>
-            </p>
-          </div>
+          <nav class="footer-nav" aria-label="Stopka">
+            <p class="footer-nav-title">Nawigacja</p>
+            <a href="/index.html">Galeria</a>
+            <a href="/misja.html">Misja</a>
+            <a href="mailto:kontakt@michaldelikat.com">Kontakt</a>
+          </nav>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-meta">
+            Prawa do banerów należą do ich właścicieli. Usunięcie wpisu:
+            <a class="footer-link" href="mailto:kontakt@michaldelikat.com">kontakt@michaldelikat.com</a>
+          </p>
+          <p class="footer-meta">
+            © 2026 Michał Delikat
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <a class="footer-link" href="https://michaldelikat.com/polityka-prywatnosci/">Polityka prywatności</a>
+          </p>
         </div>
       </footer>
     `;
