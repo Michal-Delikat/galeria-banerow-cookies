@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria banerów cookies | Hall of Fame</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+  <a class="logo" href="/">
+    <span>Galeria banerów</span>
+    <span>cookies</span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="nav" id="site-nav">
+    <a href="/index.html">Galeria</a>
+    <a href="/misja.html">Misja</a>
+  </nav>
+</header>
+<script src="/nav.js" defer></script>
+
+  <main>
+    <section class="hero">
+      <h1>Hall of Fame</h1>
+      <p class="hero-text">
+        Baner cookies to często pierwsza interakcja użytkownika ze stroną, 
+        a&nbsp;nierzadko utrudnia on odmowę zgody lub nie przedstawia swoich celów w&nbsp;zrozumiały sposób. 
+        Zbieram banery, które pokazują, że można inaczej.
+      </p>
+    </section>
+
+    <section class="gallery" id="galeria">
+      <figure class="gallery-item">
+        <figcaption class="gallery-title"><a class="gallery-link" href="/przyklady/suede-pl/"><span class="gallery-name">suede.pl</span><span class="gallery-more">Szczegóły <span class="gallery-arrow" aria-hidden="true">→</span></span></a></figcaption>
+        <img
+          src="assets/suede-cookies-banner.png"
+          alt="Mobilny baner cookies ze strony suede.pl"
+          width="1122"
+          height="1035"
+          loading="lazy"
+        >
+      </figure>
+
+      <figure class="gallery-item">
+        <figcaption class="gallery-title"><a class="gallery-link" href="/przyklady/ikea-com-pl-pl/"><span class="gallery-name">ikea.com/pl/pl</span><span class="gallery-more">Szczegóły <span class="gallery-arrow" aria-hidden="true">→</span></span></a></figcaption>
+        <img
+          src="assets/ikea-cookies-banner.png"
+          class="banner-flat"
+          alt="Mobilny baner cookies ze strony ikea.com/pl/pl"
+          width="1170"
+          height="1656"
+          loading="lazy"
+        >
+      </figure>
+
+      <figure class="gallery-item">
+        <figcaption class="gallery-title"><a class="gallery-link" href="/przyklady/gov-uk/"><span class="gallery-name">gov.uk</span><span class="gallery-more">Szczegóły <span class="gallery-arrow" aria-hidden="true">→</span></span></a></figcaption>
+        <img
+          src="assets/gov-uk-cookies-banner.png"
+          alt="Mobilny baner cookies ze strony gov.uk"
+          width="1170"
+          height="1386"
+          loading="lazy"
+        >
+      </figure>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <p class="footer-name"><span>Galeria banerów</span><span>cookies</span></p>
+      <p class="footer-cta">
+        Znasz baner, który szanuje odmowę?
+        Napisz na <a class="footer-link" href="mailto:kontakt@michaldelikat.com">kontakt@michaldelikat.com</a>.
+      </p>
+    </div>
+    <nav class="footer-nav" aria-label="Stopka">
+      <p class="footer-nav-title">Nawigacja</p>
+      <a href="/index.html">Galeria</a>
+      <a href="/misja.html">Misja</a>
+      <a href="mailto:kontakt@michaldelikat.com">Kontakt</a>
+    </nav>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-meta">
+      Prawa do banerów należą do ich właścicieli. Usunięcie wpisu:
+      <a class="footer-link" href="mailto:kontakt@michaldelikat.com">kontakt@michaldelikat.com</a>.
+    </p>
+    <p class="footer-meta">
+      © 2026 Michał Delikat
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a class="footer-link" href="https://michaldelikat.com/polityka-prywatnosci/">Polityka prywatności</a>
+    </p>
+  </div>
+</footer>
+
+  <script>
+    (function () {
+      var gallery = document.querySelector('.gallery');
+      if (!gallery) return;
+      var items = Array.prototype.slice.call(gallery.querySelectorAll('.gallery-item'));
+      var frame = null;
+
+      function layout() {
+        var cs = getComputedStyle(gallery);
+        var cols = parseInt(cs.getPropertyValue('--cols'), 10) || 3;
+        var gap = parseFloat(cs.getPropertyValue('--gap')) || 0;
+        var gapY = parseFloat(cs.getPropertyValue('--gap-y'));
+        if (isNaN(gapY)) gapY = gap * 3;
+        var padLeft = parseFloat(cs.paddingLeft) || 0;
+        var padRight = parseFloat(cs.paddingRight) || 0;
+        var padTop = parseFloat(cs.paddingTop) || 0;
+        var padBottom = parseFloat(cs.paddingBottom) || 0;
+        var borderTop = parseFloat(cs.borderTopWidth) || 0;
+        var borderBottom = parseFloat(cs.borderBottomWidth) || 0;
+
+        if (cols <= 1) {
+          items.forEach(function (item) {
+            item.style.position = '';
+            item.style.left = '';
+            item.style.top = '';
+            item.style.width = '';
+          });
+          gallery.style.height = '';
+          return;
+        }
+
+        var width = gallery.clientWidth - padLeft - padRight;
+        var colWidth = (width - gap * (cols - 1)) / cols;
+        var heights = new Array(cols).fill(0);
+
+        items.forEach(function (item) {
+          item.style.position = 'absolute';
+          item.style.width = colWidth + 'px';
+          var height = item.offsetHeight;
+          var col = 0;
+          for (var i = 1; i < cols; i++) {
+            if (heights[i] < heights[col] - 0.5) col = i;
+          }
+          item.style.left = (padLeft + col * (colWidth + gap)) + 'px';
+          item.style.top = heights[col] + 'px';
+          heights[col] += height + gapY;
+        });
+
+        gallery.style.height = (Math.max.apply(null, heights) - gapY + padTop + padBottom + borderTop + borderBottom) + 'px';
+      }
+
+      function schedule() {
+        if (frame) cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(layout);
+      }
+
+      layout();
+      window.addEventListener('load', layout);
+      window.addEventListener('resize', schedule);
+    })();
+  </script>
+</body>
+</html>
