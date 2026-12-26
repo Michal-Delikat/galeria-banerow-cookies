@@ -5,7 +5,7 @@ const path = require('path');
 
 const root = __dirname;
 const dist = path.join(root, 'dist');
-const skip = new Set(['dist', '.git', 'node_modules', 'partials', 'build.js', '.DS_Store']);
+const skip = new Set(['dist', '.git', 'node_modules', 'partials', 'build.js', 'netlify.toml', '.DS_Store']);
 
 const header = fs.readFileSync(path.join(root, 'partials/header.html'), 'utf8').trim();
 const footer = fs.readFileSync(path.join(root, 'partials/footer.html'), 'utf8').trim();
